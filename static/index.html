@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smart Study Helper — Asisten Belajar Inovatif</title>
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="logo">SS</div>
+        <div>
+          <h1>Smart Study Helper</h1>
+          <p>Ringkas materi, latihan kuis otomatis, dan atur fokus belajar dalam satu tempat</p>
+        </div>
+      </div>
+      <div id="engine-badge" class="badge">Memeriksa mode...</div>
+    </header>
+
+    <nav class="tabs" aria-label="Menu Utama">
+      <button class="tab active" data-tab="notes">1. Ringkas & Kuis Materi</button>
+      <button class="tab" data-tab="planner">2. Jadwal & Timer Fokus</button>
+    </nav>
+
+    <main>
+      <!-- TAB 1: NOTES & QUIZ -->
+      <section id="tab-notes" class="tab-panel active">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-head">
+              <h2>Catatan / Materi Kuliah</h2>
+              <button id="btn-sample" class="btn btn-ghost" type="button">Muat Contoh Materi</button>
+            </div>
+            <textarea id="notes-input" rows="11" placeholder="Tempel catatan kuliah, ringkasan artikel, atau teks pembelajaran di sini..."></textarea>
+            <div class="actions">
+              <button id="btn-summarize" class="btn btn-primary" type="button">Ringkas Materi</button>
+              <button id="btn-quiz" class="btn btn-accent" type="button">Buat Kuis Latihan</button>
+              <button id="btn-clear" class="btn btn-ghost" type="button">Bersihkan</button>
+            </div>
+            <p id="notes-error" class="error-msg" hidden></p>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <h2>Hasil Ringkasan Cerdas</h2>
+              <span id="summary-mode" class="pill" hidden></span>
+            </div>
+            <div id="summary-empty" class="empty-state">
+              Klik <strong>Ringkas Materi</strong> untuk melihat poin penting, kata kunci konsep, dan estimasi waktu baca.
+            </div>
+            <div id="summary-result" hidden>
+              <div class="stats-row" id="summary-stats"></div>
+              <h3>Poin Penting</h3>
+              <ul id="summary-points" class="summary-list"></ul>
+              <h3>Kata Kunci Utama</h3>
+              <div id="summary-keywords" class="keywords"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card quiz-card" id="quiz-section" hidden>
+          <div class="card-head">
+            <h2>Kuis Latihan Otomatis</h2>
+            <span id="quiz-mode" class="pill"></span>
+          </div>
+          <div id="quiz-list" class="quiz-list"></div>
+          <div class="actions">
+            <button id="btn-check-quiz" class="btn btn-primary" type="button">Periksa Jawaban</button>
+            <span id="quiz-score" class="score-badge" hidden></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: STUDY PLANNER & POMODORO -->
+      <section id="tab-planner" class="tab-panel">
+        <div class="grid-two">
+          <div class="card">
+            <div class="card-head">
+              <h2>Perencana Jadwal Belajar</h2>
+            </div>
+            <div class="field-row">
+              <label for="total-minutes">Total Waktu Tersedia (menit)</label>
+              <input id="total-minutes" type="number" min="15" max="480" value="90" />
+            </div>
+
+            <div class="topic-form">
+              <input id="topic-name" type="text" placeholder="Contoh: Cloud Computing / Basis Data" />
+              <select id="topic-priority" aria-label="Prioritas">
+                <option value="high">Prioritas Tinggi</option>
+                <option value="medium" selected>Prioritas Sedang</option>
+                <option value="low">Prioritas Rendah</option>
+              </select>
+              <button id="btn-add-topic" class="btn btn-ghost" type="button">+ Tambah</button>
+            </div>
+
+            <ul id="topic-list" class="topic-list"></ul>
+
+            <div class="actions">
+              <button id="btn-generate-schedule" class="btn btn-primary" type="button">Buat Jadwal Belajar</button>
+            </div>
+            <p id="planner-error" class="error-msg" hidden></p>
+
+            <div id="schedule-result" class="schedule-result" hidden></div>
+          </div>
+
+          <div class="card timer-card">
+            <div class="card-head">
+              <h2>Timer Fokus Pomodoro</h2>
+              <span id="timer-phase" class="pill">Sesi Fokus</span>
+            </div>
+            <div class="timer-display" id="timer-display">25:00</div>
+            <div class="timer-presets">
+              <button class="btn btn-ghost preset-btn active" data-mins="25" data-label="Sesi Fokus" type="button">25m Fokus</button>
+              <button class="btn btn-ghost preset-btn" data-mins="5" data-label="Istirahat Singkat" type="button">5m Istirahat</button>
+              <button class="btn btn-ghost preset-btn" data-mins="15" data-label="Review Cepat" type="button">15m Review</button>
+            </div>
+            <div class="actions center">
+              <button id="btn-timer-toggle" class="btn btn-primary" type="button">Mulai</button>
+              <button id="btn-timer-reset" class="btn btn-ghost" type="button">Reset</button>
+            </div>
+            <p class="timer-tip">Tip: Gunakan tombol di jadwal sebelah kiri atau preset di atas untuk langsung memulai sesi belajar.</p>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
